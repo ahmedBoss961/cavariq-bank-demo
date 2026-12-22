@@ -555,8 +555,8 @@ function dmOne0(r,ix,o){var r0=JSON.parse(JSON.stringify(r)),c=DB.set,today=iso(
  if(T0<=0){
   var ownIn=(r.fx||[]).some(function(q){return q.a>0&&q.d&&(q.k==='sal'||dmCat().some(function(x){return x.k===q.k&&x.d==='dep'}))});
   if(ownIn&&!(r.rules||[]).some(function(q){return q.a>0})){
-   var ES0=K0.sp.reduce(function(p,x){return p+(x.mn+x.mx)/2},0)+K0.fees,need=Math.max(1000,Math.ceil((r.cb-r.ob-K0.D+K0.FW+ES0)/1000)*1000);
-   DB.acc.pop();return {ok:false,why:nm+': the deposits you typed ('+num(K0.D)+') plus the opening balance ('+num(r.ob)+') cannot reach the closing balance ('+num(r.cb)+'). The software does not add any deposit by itself when you typed your own. Add about '+num(need)+' more money in, or lower the closing balance.'}}
+   var mx=r.ob+K0.D-K0.FW;
+   DB.acc.pop();return {ok:false,why:nm+': the closing balance ('+num(r.cb)+') cannot be reached. Your opening balance ('+num(r.ob)+') plus the money in you typed ('+num(K0.D)+') minus the money out you typed ('+num(K0.FW)+') is only '+num(mx)+', and the software can only lower that by spending. It does not add any deposit by itself when you typed your own. Add at least '+num(Math.ceil((r.cb-mx)/100)*100+1000)+' more money in (a bit more for the normal ATM and card spending), or lower the closing balance to below '+num(Math.floor(mx/1000)*1000)+'.'}}
   if(!(r.rules||[]).some(function(q){return q.a>0})){
    var q0=(r.rules&&r.rules[0])||{k:'sal',d:25},Kc=dmSkel(Object.assign({},r,{rules:[{k:q0.k,d:q0.d,a:1}]}),dmRng(sd),{hs:hs,lim:lim,cf:1}),cnt=Math.max(1,Kc.dep.length),ES=K0.sp.reduce(function(p,x){return p+(x.mn+x.mx)/2},0)+K0.fees;
    auto=Math.max(1000,Math.ceil((r.cb-r.ob-K0.D+K0.FW+ES)/cnt/1000)*1000);
